@@ -88,6 +88,16 @@ export const tools: ToolDefinition[] = [
     tags: ["ilm", "lifecycle", "policy", "hot", "warm", "cold", "rollover"],
     icon: "Timeline",
   },
+  {
+    id: "ilm-builder",
+    name: "ILM Policy Builder",
+    description:
+      "Drag and drop phases onto a timeline, configure their actions, and generate a ready-to-run PUT _ilm/policy request.",
+    category: "cluster",
+    href: "/tools/ilm-builder",
+    tags: ["ilm", "lifecycle", "policy", "builder", "hot", "warm", "cold", "rollover"],
+    icon: "Construction",
+  },
 ];
 
 export function getToolsByCategory(): Map<ToolCategory, ToolDefinition[]> {
