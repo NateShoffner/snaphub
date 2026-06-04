@@ -1,7 +1,20 @@
 import type { NextConfig } from "next";
+import { execSync } from "child_process";
+
+function getCommitHash(): string | undefined {
+  try {
+    return execSync("git rev-parse HEAD", { stdio: ["pipe", "pipe", "ignore"] })
+      .toString()
+      .trim();
+  } catch {
+    return undefined;
+  }
+}
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  env: {
+    NEXT_PUBLIC_COMMIT_HASH: getCommitHash(),
+  },
 };
 
 export default nextConfig;
