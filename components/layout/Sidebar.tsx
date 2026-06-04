@@ -15,6 +15,7 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import { usePathname, useRouter } from "next/navigation";
 import { CATEGORY_LABELS, getToolsByCategory, type ToolCategory } from "@/lib/tools-registry";
 import { getToolIcon } from "@/lib/tool-icons";
+import { useDirtyContext } from "@/lib/dirty-context";
 
 function SidebarToolIcon({ name, active }: { name: string; active: boolean }) {
   const Icon = getToolIcon(name);
@@ -28,7 +29,15 @@ const GITHUB_REPO = "https://github.com/nateshoffner/snaphub";
 export default function Sidebar() {
   const pathname = usePathname();
   const router = useRouter();
+  const { isDirty } = useDirtyContext();
   const toolsByCategory = getToolsByCategory();
+
+  const navigate = (href: string) => {
+    if (isDirty && pathname !== href) {
+      if (!window.confirm("Leave this tool? Your work has been saved automatically and will be here when you return.")) return;
+    }
+    router.push(href);
+  };
 
   return (
     <Drawer
@@ -75,7 +84,7 @@ export default function Sidebar() {
                   <ListItemButton
                     key={tool.id}
                     selected={isActive}
-                    onClick={() => router.push(tool.href)}
+                    onClick={() => navigate(tool.href)}
                     sx={{
                       px: 2,
                       py: 0.75,

@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useCallback } from "react";
+import { usePersistedState } from "@/hooks/usePersistedState";
+import { useDirtyGuard } from "@/hooks/useDirtyGuard";
 import {
   Alert,
   Box,
@@ -44,12 +46,13 @@ const EXAMPLE_INPUT = JSON.stringify(
 );
 
 export default function HitsToBulkTool() {
-  const [input, setInput] = useState("");
+  const [input, setInput] = usePersistedState<string>("hits-to-bulk:input", "");
+  const [reuseIndex, setReuseIndex] = usePersistedState<boolean>("hits-to-bulk:reuseIndex", true);
+  const [format, setFormat] = usePersistedState<"json" | "devtools">("hits-to-bulk:format", "devtools");
   const [output, setOutput] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [docCount, setDocCount] = useState<number | null>(null);
-  const [reuseIndex, setReuseIndex] = useState(true);
-  const [format, setFormat] = useState<"json" | "devtools">("devtools");
+  useDirtyGuard(input !== "");
 
   const handleConvert = useCallback(() => {
     setError(null);

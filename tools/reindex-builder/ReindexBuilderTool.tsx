@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { usePersistedState } from "@/hooks/usePersistedState";
+import { useDirtyGuard } from "@/hooks/useDirtyGuard";
 import {
   Box,
   Checkbox,
@@ -42,7 +43,8 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 }
 
 export default function ReindexBuilderTool() {
-  const [s, setS] = useState<ReindexState>(INITIAL_STATE);
+  const [s, setS] = usePersistedState<ReindexState>("reindex-builder:state", INITIAL_STATE);
+  useDirtyGuard(s.sourceIndex !== "" || s.destIndex !== "");
 
   const set = <K extends keyof ReindexState>(key: K, value: ReindexState[K]) =>
     setS((prev) => ({ ...prev, [key]: value }));

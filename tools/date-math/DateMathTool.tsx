@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useCallback, useEffect } from "react";
+import { usePersistedState } from "@/hooks/usePersistedState";
+import { useDirtyGuard } from "@/hooks/useDirtyGuard";
 import {
   Alert,
   Box,
@@ -53,12 +55,13 @@ function CopyableRow({ label, value }: { label: string; value: string }) {
 }
 
 export default function DateMathTool() {
-  const [expr, setExpr] = useState("now-1d/d");
-  const [pinNow, setPinNow] = useState(false);
-  const [customNow, setCustomNow] = useState(() => {
-    const d = new Date();
-    return d.toISOString().slice(0, 16);
-  });
+  const [expr, setExpr] = usePersistedState<string>("date-math:expr", "now-1d/d");
+  const [pinNow, setPinNow] = usePersistedState<boolean>("date-math:pinNow", false);
+  const [customNow, setCustomNow] = usePersistedState<string>(
+    "date-math:customNow",
+    new Date().toISOString().slice(0, 16)
+  );
+  useDirtyGuard(expr !== "now-1d/d" || pinNow);
   const [liveNow, setLiveNow] = useState<Date | null>(null);
   const [result, setResult] = useState<ParseResult | null>(null);
   const [error, setError] = useState<string | null>(null);

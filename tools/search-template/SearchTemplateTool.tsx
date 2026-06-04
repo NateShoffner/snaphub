@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import { usePersistedState } from "@/hooks/usePersistedState";
+import { useDirtyGuard } from "@/hooks/useDirtyGuard";
 import {
   Alert,
   Box,
@@ -64,11 +66,12 @@ const OUTPUT_LABELS: Record<OutputMode, string> = {
 };
 
 export default function SearchTemplateTool() {
-  const [template, setTemplate] = useState(EXAMPLE_TEMPLATE);
-  const [params, setParams] = useState(EXAMPLE_PARAMS);
-  const [templateName, setTemplateName] = useState("my-template");
-  const [indexPattern, setIndexPattern] = useState("my-index");
-  const [outputMode, setOutputMode] = useState<OutputMode>("rendered");
+  const [template, setTemplate] = usePersistedState<string>("search-template:template", EXAMPLE_TEMPLATE);
+  const [params, setParams] = usePersistedState<string>("search-template:params", EXAMPLE_PARAMS);
+  const [templateName, setTemplateName] = usePersistedState<string>("search-template:name", "my-template");
+  const [indexPattern, setIndexPattern] = usePersistedState<string>("search-template:index", "my-index");
+  const [outputMode, setOutputMode] = usePersistedState<OutputMode>("search-template:outputMode", "rendered");
+  useDirtyGuard(template !== EXAMPLE_TEMPLATE || params !== EXAMPLE_PARAMS);
   const [renderedQuery, setRenderedQuery] = useState("");
   const [isValidJson, setIsValidJson] = useState(false);
   const [error, setError] = useState<string | null>(null);

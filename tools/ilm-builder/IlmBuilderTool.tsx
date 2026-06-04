@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useCallback } from "react";
+import { usePersistedState } from "@/hooks/usePersistedState";
+import { useDirtyGuard } from "@/hooks/useDirtyGuard";
 import {
   Box,
   Checkbox,
@@ -40,15 +42,17 @@ const PHASE_STYLE: Record<PhaseName, { color: string; bg: string }> = {
 };
 
 export default function IlmBuilderTool() {
-  const [activePhases, setActivePhases] = useState<PhaseName[]>([]);
-  const [settings, setSettings] = useState<Record<PhaseName, PhaseSettings>>(
-    () => Object.fromEntries(
+  const [activePhases, setActivePhases] = usePersistedState<PhaseName[]>("ilm-builder:activePhases", []);
+  const [settings, setSettings] = usePersistedState<Record<PhaseName, PhaseSettings>>(
+    "ilm-builder:settings",
+    Object.fromEntries(
       PHASE_ORDER.map((p) => [p, structuredClone(DEFAULT_PHASE_SETTINGS[p])])
     ) as Record<PhaseName, PhaseSettings>
   );
+  const [policyName, setPolicyName] = usePersistedState<string>("ilm-builder:policyName", "my-policy");
   const [selectedPhase, setSelectedPhase] = useState<PhaseName | null>(null);
-  const [policyName, setPolicyName] = useState("my-policy");
   const [isDragOver, setIsDragOver] = useState(false);
+  useDirtyGuard(activePhases.length > 0);
 
   const addPhase = useCallback((phase: PhaseName) => {
     setActivePhases((prev) => {

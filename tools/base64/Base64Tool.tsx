@@ -1,6 +1,8 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useMemo } from "react";
+import { usePersistedState } from "@/hooks/usePersistedState";
+import { useDirtyGuard } from "@/hooks/useDirtyGuard";
 import {
   Alert,
   Box,
@@ -17,9 +19,10 @@ import ElasticTextBox from "@/components/ElasticTextBox";
 import { convertBase64, type Direction, type Variant } from "./logic";
 
 export default function Base64Tool() {
-  const [input, setInput] = useState("");
-  const [direction, setDirection] = useState<Direction>("encode");
-  const [variant, setVariant] = useState<Variant>("standard");
+  const [input, setInput] = usePersistedState<string>("base64:input", "");
+  const [direction, setDirection] = usePersistedState<Direction>("base64:direction", "encode");
+  const [variant, setVariant] = usePersistedState<Variant>("base64:variant", "standard");
+  useDirtyGuard(input !== "");
 
   const result = useMemo(() => convertBase64(input, direction, variant), [input, direction, variant]);
 

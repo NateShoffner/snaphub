@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { usePersistedState } from "@/hooks/usePersistedState";
+import { useDirtyGuard } from "@/hooks/useDirtyGuard";
 import { Alert, Box, Chip, Divider, Paper, Stack, Tooltip, Typography } from "@mui/material";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import ElasticTextBox from "@/components/ElasticTextBox";
@@ -124,9 +126,10 @@ function PhaseConnector({ toAge }: { toAge: string | null }) {
 }
 
 export default function IlmVisualizerTool() {
-  const [input, setInput] = useState(EXAMPLE_POLICY);
+  const [input, setInput] = usePersistedState<string>("ilm-visualizer:input", EXAMPLE_POLICY);
   const [phases, setPhases] = useState<ParsedPhase[]>([]);
   const [error, setError] = useState<string | null>(null);
+  useDirtyGuard(input !== EXAMPLE_POLICY && input !== "");
 
   useEffect(() => {
     if (!input.trim()) {

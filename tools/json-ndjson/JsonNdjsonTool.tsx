@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useCallback } from "react";
+import { usePersistedState } from "@/hooks/usePersistedState";
+import { useDirtyGuard } from "@/hooks/useDirtyGuard";
 import {
   Alert,
   Box,
@@ -34,11 +36,12 @@ const EXAMPLE_NDJSON = [
 ].join("\n");
 
 export default function JsonNdjsonTool() {
-  const [input, setInput] = useState("");
+  const [input, setInput] = usePersistedState<string>("json-ndjson:input", "");
+  const [direction, setDirection] = usePersistedState<Direction>("json-ndjson:direction", "to-ndjson");
   const [output, setOutput] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [count, setCount] = useState<number | null>(null);
-  const [direction, setDirection] = useState<Direction>("to-ndjson");
+  useDirtyGuard(input !== "");
 
   const handleConvert = useCallback(() => {
     setError(null);
