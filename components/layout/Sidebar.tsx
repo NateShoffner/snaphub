@@ -164,6 +164,46 @@ export default function Sidebar() {
             <OpenInNewIcon sx={{ fontSize: 10 }} />
           </Link>
         ))}
+
+        <Typography
+          variant="caption"
+          sx={{
+            display: "block",
+            color: "text.secondary",
+            fontWeight: 700,
+            letterSpacing: 0.8,
+            textTransform: "uppercase",
+            fontSize: "0.6rem",
+            mt: 1.25,
+            mb: 0.75,
+          }}
+        >
+          External Tools
+        </Typography>
+        {[
+          { label: "esdiag", href: "https://github.com/elastic/esdiag" },
+          { label: "support-diagnostics", href: "https://github.com/elastic/support-diagnostics" },
+        ].map(({ label, href }) => (
+          <Link
+            key={href}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            underline="hover"
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              gap: 0.5,
+              color: "text.secondary",
+              fontSize: "0.75rem",
+              lineHeight: 1.8,
+              "&:hover": { color: "primary.main" },
+            }}
+          >
+            {label}
+            <OpenInNewIcon sx={{ fontSize: 10 }} />
+          </Link>
+        ))}
       </Box>
 
       <Divider />
