@@ -5,13 +5,15 @@ import {
   Chip,
   Divider,
   Drawer,
-  Link,
+  Link as MuiLink,
   List,
   ListItemButton,
   ListItemText,
   Typography,
 } from "@mui/material";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+import HomeIcon from "@mui/icons-material/Home";
+import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { CATEGORY_LABELS, getToolsByCategory, type ToolCategory } from "@/lib/tools-registry";
 import { getToolIcon } from "@/lib/tool-icons";
@@ -59,6 +61,31 @@ export default function Sidebar() {
       }}
     >
       <Box sx={{ flex: 1, overflow: "auto", py: 1 }}>
+        <Box
+          component={Link}
+          href="/"
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 0.75,
+            py: 1.25,
+            mx: 1,
+            mb: 0.5,
+            borderRadius: 1,
+            textDecoration: "none",
+            color: pathname === "/" ? "primary.main" : "text.secondary",
+            bgcolor: pathname === "/" ? "rgba(0,191,179,0.08)" : "transparent",
+            "&:hover": { bgcolor: "rgba(0,191,179,0.08)", color: "primary.main" },
+            transition: "background-color 0.15s, color 0.15s",
+          }}
+        >
+          <HomeIcon sx={{ fontSize: 18 }} />
+          <Typography variant="body2" sx={{ fontWeight: 700, fontSize: "0.85rem", letterSpacing: 0.2 }}>
+            Home
+          </Typography>
+        </Box>
+        <Divider sx={{ mb: 1 }} />
         {Array.from(toolsByCategory.entries()).map(([category, tools], idx) => (
           <Box key={category}>
             {idx > 0 && <Divider sx={{ my: 1 }} />}
@@ -153,7 +180,7 @@ export default function Sidebar() {
           { label: "Elastic Discuss", href: "https://discuss.elastic.co" },
           { label: "Elasticsearch GitHub", href: "https://github.com/elastic/elasticsearch" },
         ].map(({ label, href }) => (
-          <Link
+          <MuiLink
             key={href}
             href={href}
             target="_blank"
@@ -171,7 +198,7 @@ export default function Sidebar() {
           >
             {label}
             <OpenInNewIcon sx={{ fontSize: 10 }} />
-          </Link>
+          </MuiLink>
         ))}
 
         <Typography
@@ -195,7 +222,7 @@ export default function Sidebar() {
           { label: "Elastic Cloud Pricing", href: "https://cloud.elastic.co/pricing" },
           { label: "GovCloud Pricing", href: "https://console.us-gov-east-1.aws.elastic-cloud.com/pricing" },
         ].map(({ label, href }) => (
-          <Link
+          <MuiLink
             key={href}
             href={href}
             target="_blank"
@@ -213,7 +240,7 @@ export default function Sidebar() {
           >
             {label}
             <OpenInNewIcon sx={{ fontSize: 10 }} />
-          </Link>
+          </MuiLink>
         ))}
       </Box>
 
@@ -228,7 +255,7 @@ export default function Sidebar() {
       <Box sx={{ px: 2, py: 1.5, textAlign: "center" }}>
         <Typography variant="caption" sx={{ color: "text.disabled", display: "block", lineHeight: 1.8 }}>
           &copy;{" "}
-          <Link
+          <MuiLink
             href="https://nateshoffner.com"
             target="_blank"
             rel="noopener noreferrer"
@@ -236,7 +263,7 @@ export default function Sidebar() {
             sx={{ color: "text.secondary" }}
           >
             Nate Shoffner
-          </Link>
+          </MuiLink>
           {`, ${new Date().getFullYear()}.`}
         </Typography>
         <Typography variant="caption" sx={{ color: "text.disabled", display: "block", lineHeight: 1.8 }}>
@@ -245,7 +272,7 @@ export default function Sidebar() {
         {COMMIT_HASH && (
           <Typography variant="caption" sx={{ color: "text.disabled", fontFamily: "monospace", display: "block", lineHeight: 1.8 }}>
             Build:{" "}
-            <Link
+            <MuiLink
               href={`${GITHUB_REPO}/commit/${COMMIT_HASH}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -253,7 +280,7 @@ export default function Sidebar() {
               sx={{ color: "text.secondary", fontFamily: "monospace" }}
             >
               {COMMIT_HASH.slice(0, 7)}
-            </Link>
+            </MuiLink>
           </Typography>
         )}
       </Box>
