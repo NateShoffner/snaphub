@@ -11,9 +11,15 @@ import {
   ListItemText,
   Typography,
 } from "@mui/material";
-import DataObjectIcon from "@mui/icons-material/DataObject";
+import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import { usePathname, useRouter } from "next/navigation";
 import { CATEGORY_LABELS, getToolsByCategory, type ToolCategory } from "@/lib/tools-registry";
+import { getToolIcon } from "@/lib/tool-icons";
+
+function SidebarToolIcon({ name, active }: { name: string; active: boolean }) {
+  const Icon = getToolIcon(name);
+  return <Icon sx={{ fontSize: 16, color: active ? "primary.main" : "text.secondary", flexShrink: 0 }} />;
+}
 
 const DRAWER_WIDTH = 220;
 const COMMIT_HASH = process.env.NEXT_PUBLIC_COMMIT_HASH ?? null;
@@ -83,13 +89,7 @@ export default function Sidebar() {
                       },
                     }}
                   >
-                    <DataObjectIcon
-                      sx={{
-                        fontSize: 16,
-                        color: isActive ? "primary.main" : "text.secondary",
-                        flexShrink: 0,
-                      }}
-                    />
+                    <SidebarToolIcon name={tool.icon} active={isActive} />
                     <ListItemText
                       primary={tool.name}
                       slotProps={{
@@ -120,6 +120,57 @@ export default function Sidebar() {
             </List>
           </Box>
         ))}
+      </Box>
+
+      <Divider />
+      <Box sx={{ px: 2, py: 1.5 }}>
+        <Typography
+          variant="caption"
+          sx={{
+            display: "block",
+            color: "text.secondary",
+            fontWeight: 700,
+            letterSpacing: 0.8,
+            textTransform: "uppercase",
+            fontSize: "0.6rem",
+            mb: 0.75,
+          }}
+        >
+          Resources
+        </Typography>
+        {[
+          { label: "Elastic Docs", href: "https://www.elastic.co/docs" },
+          { label: "Elastic Status", href: "https://status.elastic.co" },
+          { label: "Elastic Discuss", href: "https://discuss.elastic.co" },
+          { label: "Elasticsearch GitHub", href: "https://github.com/elastic/elasticsearch" },
+        ].map(({ label, href }) => (
+          <Link
+            key={href}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            underline="hover"
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              gap: 0.5,
+              color: "text.secondary",
+              fontSize: "0.75rem",
+              lineHeight: 1.8,
+              "&:hover": { color: "primary.main" },
+            }}
+          >
+            {label}
+            <OpenInNewIcon sx={{ fontSize: 10 }} />
+          </Link>
+        ))}
+      </Box>
+
+      <Divider />
+      <Box sx={{ px: 2, py: 1, bgcolor: "rgba(255,255,255,0.02)" }}>
+        <Typography variant="caption" sx={{ color: "text.disabled", fontSize: "0.6rem", lineHeight: 1.6, display: "block" }}>
+          For informational use only. Not affiliated with Elastic. Use output at your own discretion.
+        </Typography>
       </Box>
 
       <Divider />

@@ -59,12 +59,13 @@ export default function DateMathTool() {
     const d = new Date();
     return d.toISOString().slice(0, 16);
   });
-  const [liveNow, setLiveNow] = useState(new Date());
+  const [liveNow, setLiveNow] = useState<Date | null>(null);
   const [result, setResult] = useState<ParseResult | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  // Tick every second when not pinned
+  // Tick every second when not pinned; also sets initial value on mount
   useEffect(() => {
+    setLiveNow(new Date());
     if (pinNow) return;
     const id = setInterval(() => setLiveNow(new Date()), 1000);
     return () => clearInterval(id);
@@ -73,6 +74,7 @@ export default function DateMathTool() {
   // Re-evaluate whenever expression or "now" changes
   useEffect(() => {
     const now = pinNow ? new Date(customNow) : liveNow;
+    if (!now) return;
     const r = evaluateDateMath(expr, now);
     if ("error" in r) {
       setError(r.error);
@@ -153,7 +155,7 @@ export default function DateMathTool() {
           <Typography variant="body2" sx={{ color: "text.secondary" }}>
             <strong style={{ color: "inherit" }}>now</strong> ={" "}
             <span style={{ fontFamily: "monospace", fontSize: "0.82rem" }}>
-              {formatUTC(nowDate)}
+              {nowDate ? formatUTC(nowDate) : "—"}
             </span>
           </Typography>
         </Stack>

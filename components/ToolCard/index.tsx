@@ -1,11 +1,12 @@
 "use client";
 
 import { Box, Card, CardActionArea, CardContent, Chip, Stack, Typography } from "@mui/material";
-import DataObjectIcon from "@mui/icons-material/DataObject";
 import Link from "next/link";
 import type { ToolDefinition } from "@/lib/tools-registry";
+import { getToolIcon } from "@/lib/tool-icons";
 
 export default function ToolCard({ tool }: { tool: ToolDefinition }) {
+  const Icon = getToolIcon(tool.icon);
   return (
     <Link href={tool.href} style={{ textDecoration: "none", display: "block", height: "100%" }}>
       <Card
@@ -30,7 +31,7 @@ export default function ToolCard({ tool }: { tool: ToolDefinition }) {
             }}
           >
             <Stack direction="row" sx={{ alignItems: "flex-start", justifyContent: "space-between" }}>
-              <DataObjectIcon sx={{ color: "primary.main", fontSize: 28 }} />
+              <Icon sx={{ color: "primary.main", fontSize: 28 }} />
               {tool.badge && (
                 <Chip
                   label={tool.badge}

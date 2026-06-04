@@ -36,7 +36,7 @@ export const tools: ToolDefinition[] = [
     category: "utilities",
     href: "/tools/date-math",
     tags: ["date", "date math", "range query", "timestamps"],
-    icon: "Schedule",
+    icon: "CalendarMonth",
   },
   {
     id: "base64",
@@ -46,7 +46,7 @@ export const tools: ToolDefinition[] = [
     category: "utilities",
     href: "/tools/base64",
     tags: ["base64", "encode", "decode", "url-safe", "encoding"],
-    icon: "Code",
+    icon: "EnhancedEncryption",
   },
   {
     id: "json-ndjson",
@@ -56,7 +56,7 @@ export const tools: ToolDefinition[] = [
     category: "utilities",
     href: "/tools/json-ndjson",
     tags: ["json", "ndjson", "newline-delimited", "convert", "bulk"],
-    icon: "SwapHoriz",
+    icon: "CompareArrows",
   },
   {
     id: "hits-to-bulk",
@@ -66,7 +66,17 @@ export const tools: ToolDefinition[] = [
     category: "indexing",
     href: "/tools/hits-to-bulk",
     tags: ["bulk", "indexing", "reindex", "search response"],
-    icon: "DataObject",
+    icon: "UploadFile",
+  },
+  {
+    id: "search-template",
+    name: "Search Template Builder",
+    description:
+      "Write Mustache search templates, supply params, and preview the rendered query or ready-to-run API calls.",
+    category: "search",
+    href: "/tools/search-template",
+    tags: ["mustache", "search template", "template", "params", "query", "scripted"],
+    icon: "FindReplace",
   },
 ];
 
