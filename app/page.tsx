@@ -12,7 +12,20 @@ export default function HomePage() {
             snaphub
           </Typography>
         </Box>
-        <Typography variant="body1" sx={{ color: "text.secondary", maxWidth: 520, lineHeight: 1.7 }}>
+        <Typography
+          variant="body1"
+          sx={{
+            lineHeight: 1.6,
+            fontStyle: "italic",
+            background: "linear-gradient(90deg, #e0e0e0 0%, #7ecfcf 100%)",
+            WebkitBackgroundClip: "text",
+            WebkitTextFillColor: "transparent",
+            backgroundClip: "text",
+            fontWeight: 400,
+            letterSpacing: "0.01em",
+            whiteSpace: "nowrap",
+          }}
+        >
           A practical toolkit for Elasticsearch engineers. Browse and run tools directly in the browser, no setup required.
         </Typography>
       </Box>

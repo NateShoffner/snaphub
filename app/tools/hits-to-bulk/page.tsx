@@ -25,7 +25,18 @@ export default function HitsToBulkPage() {
             <Typography variant="h5" sx={{ fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.2 }}>
               Hits → Bulk Index
             </Typography>
-            <Typography variant="body2" sx={{ color: "text.secondary" }}>
+            <Typography
+              variant="body2"
+              sx={{
+                mt: 0.75,
+                fontStyle: "italic",
+                background: "linear-gradient(90deg, #e0e0e0 0%, #7ecfcf 100%)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                backgroundClip: "text",
+                letterSpacing: "0.01em",
+              }}
+            >
               Paste a search response and generate ready-to-run{" "}
               <code style={{ fontSize: "0.85em" }}>_bulk</code> commands.
             </Typography>
