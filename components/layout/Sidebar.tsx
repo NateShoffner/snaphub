@@ -3,6 +3,7 @@
 import {
   Box,
   Chip,
+  Collapse,
   Divider,
   Drawer,
   Link as MuiLink,
@@ -11,9 +12,12 @@ import {
   ListItemText,
   Typography,
 } from "@mui/material";
+import ExpandLessIcon from "@mui/icons-material/ExpandLess";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import HomeIcon from "@mui/icons-material/Home";
 import Link from "next/link";
+import { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { CATEGORY_LABELS, getToolsByCategory, type ToolCategory } from "@/lib/tools-registry";
 import { getToolIcon } from "@/lib/tool-icons";
@@ -33,6 +37,8 @@ export default function Sidebar() {
   const router = useRouter();
   const { isDirty } = useDirtyContext();
   const toolsByCategory = getToolsByCategory();
+  const [resourcesOpen, setResourcesOpen] = useState(true);
+  const [externalToolsOpen, setExternalToolsOpen] = useState(true);
 
   const navigate = (href: string) => {
     if (isDirty && pathname !== href) {
@@ -159,89 +165,133 @@ export default function Sidebar() {
       </Box>
 
       <Divider />
-      <Box sx={{ px: 2, py: 1.5 }}>
-        <Typography
-          variant="caption"
-          sx={{
-            display: "block",
-            color: "text.secondary",
-            fontWeight: 700,
-            letterSpacing: 0.8,
-            textTransform: "uppercase",
-            fontSize: "0.6rem",
-            mb: 0.75,
-          }}
-        >
-          Resources
-        </Typography>
-        {[
-          { label: "Elastic Docs", href: "https://www.elastic.co/docs" },
-          { label: "Elastic Status", href: "https://status.elastic.co" },
-          { label: "Elastic Discuss", href: "https://discuss.elastic.co" },
-          { label: "Elasticsearch GitHub", href: "https://github.com/elastic/elasticsearch" },
-        ].map(({ label, href }) => (
-          <MuiLink
-            key={href}
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            underline="hover"
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              gap: 0.5,
-              color: "text.secondary",
-              fontSize: "0.75rem",
-              lineHeight: 1.8,
-              "&:hover": { color: "primary.main" },
-            }}
-          >
-            {label}
-            <OpenInNewIcon sx={{ fontSize: 10 }} />
-          </MuiLink>
-        ))}
 
-        <Typography
-          variant="caption"
+      {/* Resources submenu */}
+      <Box>
+        <Box
+          onClick={() => setResourcesOpen((o) => !o)}
           sx={{
-            display: "block",
-            color: "text.secondary",
-            fontWeight: 700,
-            letterSpacing: 0.8,
-            textTransform: "uppercase",
-            fontSize: "0.6rem",
-            mt: 1.25,
-            mb: 0.75,
+            display: "flex",
+            alignItems: "center",
+            px: 2,
+            py: 0.75,
+            cursor: "pointer",
+            userSelect: "none",
+            "&:hover": { bgcolor: "rgba(255,255,255,0.03)" },
           }}
         >
-          External Tools
-        </Typography>
-        {[
-          { label: "esdiag", href: "https://github.com/elastic/esdiag" },
-          { label: "support-diagnostics", href: "https://github.com/elastic/support-diagnostics" },
-          { label: "Elastic Cloud Pricing", href: "https://cloud.elastic.co/pricing" },
-          { label: "GovCloud Pricing", href: "https://console.us-gov-east-1.aws.elastic-cloud.com/pricing" },
-        ].map(({ label, href }) => (
-          <MuiLink
-            key={href}
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            underline="hover"
+          <Typography
+            variant="caption"
             sx={{
-              display: "flex",
-              alignItems: "center",
-              gap: 0.5,
+              flex: 1,
+              fontWeight: 700,
+              letterSpacing: 0.8,
+              textTransform: "uppercase",
+              fontSize: "0.6rem",
               color: "text.secondary",
-              fontSize: "0.75rem",
-              lineHeight: 1.8,
-              "&:hover": { color: "primary.main" },
             }}
           >
-            {label}
-            <OpenInNewIcon sx={{ fontSize: 10 }} />
-          </MuiLink>
-        ))}
+            Resources
+          </Typography>
+          {resourcesOpen
+            ? <ExpandLessIcon sx={{ fontSize: 14, color: "text.disabled" }} />
+            : <ExpandMoreIcon sx={{ fontSize: 14, color: "text.disabled" }} />}
+        </Box>
+        <Collapse in={resourcesOpen}>
+          <Box sx={{ px: 2, pb: 1 }}>
+            {[
+              { label: "Elastic Docs", href: "https://www.elastic.co/docs" },
+              { label: "Elastic Status", href: "https://status.elastic.co" },
+              { label: "Elastic Discuss", href: "https://discuss.elastic.co" },
+              { label: "Elasticsearch GitHub", href: "https://github.com/elastic/elasticsearch" },
+            ].map(({ label, href }) => (
+              <MuiLink
+                key={href}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                underline="hover"
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 0.5,
+                  color: "text.secondary",
+                  fontSize: "0.75rem",
+                  lineHeight: 1.8,
+                  "&:hover": { color: "primary.main" },
+                }}
+              >
+                {label}
+                <OpenInNewIcon sx={{ fontSize: 10 }} />
+              </MuiLink>
+            ))}
+          </Box>
+        </Collapse>
+      </Box>
+
+      <Divider />
+
+      {/* External Tools submenu */}
+      <Box>
+        <Box
+          onClick={() => setExternalToolsOpen((o) => !o)}
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            px: 2,
+            py: 0.75,
+            cursor: "pointer",
+            userSelect: "none",
+            "&:hover": { bgcolor: "rgba(255,255,255,0.03)" },
+          }}
+        >
+          <Typography
+            variant="caption"
+            sx={{
+              flex: 1,
+              fontWeight: 700,
+              letterSpacing: 0.8,
+              textTransform: "uppercase",
+              fontSize: "0.6rem",
+              color: "text.secondary",
+            }}
+          >
+            External Tools
+          </Typography>
+          {externalToolsOpen
+            ? <ExpandLessIcon sx={{ fontSize: 14, color: "text.disabled" }} />
+            : <ExpandMoreIcon sx={{ fontSize: 14, color: "text.disabled" }} />}
+        </Box>
+        <Collapse in={externalToolsOpen}>
+          <Box sx={{ px: 2, pb: 1 }}>
+            {[
+              { label: "esdiag", href: "https://github.com/elastic/esdiag" },
+              { label: "support-diagnostics", href: "https://github.com/elastic/support-diagnostics" },
+              { label: "Elastic Cloud Pricing", href: "https://cloud.elastic.co/pricing" },
+              { label: "GovCloud Pricing", href: "https://console.us-gov-east-1.aws.elastic-cloud.com/pricing" },
+            ].map(({ label, href }) => (
+              <MuiLink
+                key={href}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                underline="hover"
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 0.5,
+                  color: "text.secondary",
+                  fontSize: "0.75rem",
+                  lineHeight: 1.8,
+                  "&:hover": { color: "primary.main" },
+                }}
+              >
+                {label}
+                <OpenInNewIcon sx={{ fontSize: 10 }} />
+              </MuiLink>
+            ))}
+          </Box>
+        </Collapse>
       </Box>
 
       <Divider />
