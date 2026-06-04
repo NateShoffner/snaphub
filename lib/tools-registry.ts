@@ -39,6 +39,16 @@ export const tools: ToolDefinition[] = [
     icon: "Schedule",
   },
   {
+    id: "json-ndjson",
+    name: "JSON / NDJSON Converter",
+    description:
+      "Convert between JSON arrays and NDJSON (newline-delimited JSON) in either direction.",
+    category: "utilities",
+    href: "/tools/json-ndjson",
+    tags: ["json", "ndjson", "newline-delimited", "convert", "bulk"],
+    icon: "SwapHoriz",
+  },
+  {
     id: "hits-to-bulk",
     name: "Hits to Bulk Index",
     description:
