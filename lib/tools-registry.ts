@@ -78,6 +78,16 @@ export const tools: ToolDefinition[] = [
     tags: ["mustache", "search template", "template", "params", "query", "scripted"],
     icon: "FindReplace",
   },
+  {
+    id: "ilm-visualizer",
+    name: "ILM Policy Visualizer",
+    description:
+      "Paste an ILM policy and see its phases, transition ages, and actions as a visual lifecycle flow.",
+    category: "cluster",
+    href: "/tools/ilm-visualizer",
+    tags: ["ilm", "lifecycle", "policy", "hot", "warm", "cold", "rollover"],
+    icon: "Timeline",
+  },
 ];
 
 export function getToolsByCategory(): Map<ToolCategory, ToolDefinition[]> {

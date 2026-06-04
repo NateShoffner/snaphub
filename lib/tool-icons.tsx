@@ -4,6 +4,7 @@ import EnhancedEncryptionIcon from "@mui/icons-material/EnhancedEncryption";
 import CompareArrowsIcon from "@mui/icons-material/CompareArrows";
 import UploadFileIcon from "@mui/icons-material/UploadFile";
 import FindReplaceIcon from "@mui/icons-material/FindReplace";
+import TimelineIcon from "@mui/icons-material/Timeline";
 import ExtensionIcon from "@mui/icons-material/Extension";
 
 const ICON_MAP: Record<string, SvgIconComponent> = {
@@ -12,6 +13,7 @@ const ICON_MAP: Record<string, SvgIconComponent> = {
   CompareArrows: CompareArrowsIcon,
   UploadFile: UploadFileIcon,
   FindReplace: FindReplaceIcon,
+  Timeline: TimelineIcon,
   Extension: ExtensionIcon,
 };
 
