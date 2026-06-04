@@ -6,6 +6,7 @@ import UploadFileIcon from "@mui/icons-material/UploadFile";
 import FindReplaceIcon from "@mui/icons-material/FindReplace";
 import TimelineIcon from "@mui/icons-material/Timeline";
 import ConstructionIcon from "@mui/icons-material/Construction";
+import SyncAltIcon from "@mui/icons-material/SyncAlt";
 import ExtensionIcon from "@mui/icons-material/Extension";
 
 const ICON_MAP: Record<string, SvgIconComponent> = {
@@ -16,6 +17,7 @@ const ICON_MAP: Record<string, SvgIconComponent> = {
   FindReplace: FindReplaceIcon,
   Timeline: TimelineIcon,
   Construction: ConstructionIcon,
+  SyncAlt: SyncAltIcon,
   Extension: ExtensionIcon,
 };
 

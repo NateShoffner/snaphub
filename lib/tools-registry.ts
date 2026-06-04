@@ -98,6 +98,16 @@ export const tools: ToolDefinition[] = [
     tags: ["ilm", "lifecycle", "policy", "builder", "hot", "warm", "cold", "rollover"],
     icon: "Construction",
   },
+  {
+    id: "reindex-builder",
+    name: "Reindex Builder",
+    description:
+      "Compose a POST _reindex request with source, destination, query, script, and all options.",
+    category: "indexing",
+    href: "/tools/reindex-builder",
+    tags: ["reindex", "migration", "source", "dest", "script", "painless", "remote"],
+    icon: "SyncAlt",
+  },
 ];
 
 export function getToolsByCategory(): Map<ToolCategory, ToolDefinition[]> {
