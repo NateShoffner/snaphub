@@ -183,6 +183,8 @@ export default function Sidebar() {
         {[
           { label: "esdiag", href: "https://github.com/elastic/esdiag" },
           { label: "support-diagnostics", href: "https://github.com/elastic/support-diagnostics" },
+          { label: "Elastic Cloud Pricing", href: "https://cloud.elastic.co/pricing" },
+          { label: "GovCloud Pricing", href: "https://console.us-gov-east-1.aws.elastic-cloud.com/pricing" },
         ].map(({ label, href }) => (
           <Link
             key={href}
