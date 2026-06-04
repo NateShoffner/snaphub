@@ -39,6 +39,16 @@ export const tools: ToolDefinition[] = [
     icon: "Schedule",
   },
   {
+    id: "base64",
+    name: "Base64 Encoder / Decoder",
+    description:
+      "Encode plain text to base64 or decode base64 back to text, with URL-safe variant support.",
+    category: "utilities",
+    href: "/tools/base64",
+    tags: ["base64", "encode", "decode", "url-safe", "encoding"],
+    icon: "Code",
+  },
+  {
     id: "json-ndjson",
     name: "JSON / NDJSON Converter",
     description:
