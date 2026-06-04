@@ -1,10 +1,15 @@
 "use client";
 
-import { AppBar, Box, Toolbar, Typography, Chip } from "@mui/material";
+import { AppBar, Box, Button, Toolbar, Typography, Chip } from "@mui/material";
 import ElectricBoltIcon from "@mui/icons-material/ElectricBolt";
+import HomeIcon from "@mui/icons-material/Home";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export default function TopBar() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+
   return (
     <AppBar
       position="fixed"
@@ -47,7 +52,25 @@ export default function TopBar() {
           />
         </Link>
         <Box sx={{ flex: 1 }} />
-        <Typography variant="caption" sx={{ color: "text.secondary" }}>
+        {!isHome && (
+          <Button
+            component={Link}
+            href="/"
+            size="small"
+            startIcon={<HomeIcon sx={{ fontSize: 16 }} />}
+            sx={{
+              color: "text.secondary",
+              fontWeight: 600,
+              fontSize: "0.78rem",
+              textTransform: "none",
+              mr: 1,
+              "&:hover": { color: "primary.main", bgcolor: "transparent" },
+            }}
+          >
+            Home
+          </Button>
+        )}
+        <Typography variant="caption" sx={{ color: "text.disabled" }}>
           Elasticsearch Engineer Toolkit
         </Typography>
       </Toolbar>
