@@ -8,6 +8,10 @@ import TimelineIcon from "@mui/icons-material/Timeline";
 import ConstructionIcon from "@mui/icons-material/Construction";
 import SyncAltIcon from "@mui/icons-material/SyncAlt";
 import ExtensionIcon from "@mui/icons-material/Extension";
+import CloudUploadIcon from "@mui/icons-material/CloudUpload";
+import FilterListIcon from "@mui/icons-material/FilterList";
+import AccountTreeIcon from "@mui/icons-material/AccountTree";
+import FilterAltIcon from "@mui/icons-material/FilterAlt";
 
 const ICON_MAP: Record<string, SvgIconComponent> = {
   CalendarMonth: CalendarMonthIcon,
@@ -19,6 +23,10 @@ const ICON_MAP: Record<string, SvgIconComponent> = {
   Construction: ConstructionIcon,
   SyncAlt: SyncAltIcon,
   Extension: ExtensionIcon,
+  CloudUpload: CloudUploadIcon,
+  FilterList: FilterListIcon,
+  AccountTree: AccountTreeIcon,
+  FilterAlt: FilterAltIcon,
 };
 
 export function getToolIcon(name: string): SvgIconComponent {

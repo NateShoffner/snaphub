@@ -108,6 +108,46 @@ export const tools: ToolDefinition[] = [
     tags: ["reindex", "migration", "source", "dest", "script", "painless", "remote"],
     icon: "SyncAlt",
   },
+  {
+    id: "snapshot-builder",
+    name: "Snapshot API Builder",
+    description:
+      "Compose snapshot and repository management requests -- create, restore, delete -- and get ready-to-run API calls.",
+    category: "cluster",
+    href: "/tools/snapshot-builder",
+    tags: ["snapshot", "backup", "restore", "repository", "slm", "s3", "gcs", "azure"],
+    icon: "CloudUpload",
+  },
+  {
+    id: "template-priority",
+    name: "Template Priority Resolver",
+    description:
+      "Paste multiple index templates, enter an index name, and see which template wins based on priority and pattern matching.",
+    category: "cluster",
+    href: "/tools/template-priority",
+    tags: ["template", "index template", "priority", "composable", "component", "pattern"],
+    icon: "FilterList",
+  },
+  {
+    id: "grok-builder",
+    name: "Grok Pattern Builder",
+    description:
+      "Write and test Grok patterns against sample log lines. Named captures are shown as extracted fields. Includes the full built-in pattern reference.",
+    category: "utilities",
+    href: "/tools/grok-builder",
+    tags: ["grok", "logstash", "ingest", "pattern", "log", "parse", "regex"],
+    icon: "AccountTree",
+  },
+  {
+    id: "index-pattern",
+    name: "Index Name Pattern Tester",
+    description:
+      "Test whether index names match Elasticsearch wildcard patterns and multi-index expressions. Supports *, ?, exclusions, and comma-separated lists.",
+    category: "utilities",
+    href: "/tools/index-pattern",
+    tags: ["index", "pattern", "wildcard", "glob", "multi-index", "data stream", "filter"],
+    icon: "FilterAlt",
+  },
 ];
 
 export function getToolsByCategory(): Map<ToolCategory, ToolDefinition[]> {
