@@ -2,7 +2,6 @@
 
 import { useState, useCallback, useEffect } from "react";
 import { usePersistedState } from "@/hooks/usePersistedState";
-import { useDirtyGuard } from "@/hooks/useDirtyGuard";
 import {
   Alert,
   Box,
@@ -61,7 +60,6 @@ export default function DateMathTool() {
     "date-math:customNow",
     new Date().toISOString().slice(0, 16)
   );
-  useDirtyGuard(expr !== "now-1d/d" || pinNow);
   const [liveNow, setLiveNow] = useState<Date | null>(null);
   const [result, setResult] = useState<ParseResult | null>(null);
   const [error, setError] = useState<string | null>(null);
