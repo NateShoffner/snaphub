@@ -9,6 +9,7 @@ import ConstructionIcon from "@mui/icons-material/Construction";
 import SyncAltIcon from "@mui/icons-material/SyncAlt";
 import ExtensionIcon from "@mui/icons-material/Extension";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
+import CloudSyncIcon from "@mui/icons-material/CloudSync";
 import FilterListIcon from "@mui/icons-material/FilterList";
 import AccountTreeIcon from "@mui/icons-material/AccountTree";
 import FilterAltIcon from "@mui/icons-material/FilterAlt";
@@ -24,6 +25,7 @@ const ICON_MAP: Record<string, SvgIconComponent> = {
   SyncAlt: SyncAltIcon,
   Extension: ExtensionIcon,
   CloudUpload: CloudUploadIcon,
+  CloudSync: CloudSyncIcon,
   FilterList: FilterListIcon,
   AccountTree: AccountTreeIcon,
   FilterAlt: FilterAltIcon,
