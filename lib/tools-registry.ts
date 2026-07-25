@@ -119,6 +119,26 @@ export const tools: ToolDefinition[] = [
     icon: "CloudUpload",
   },
   {
+    id: "ss-migration",
+    name: "Searchable Snapshot Migration Planner",
+    description:
+      "Generate a step-by-step runbook to move a data stream backing index to another cluster by mounting its searchable snapshot.",
+    category: "cluster",
+    href: "/tools/ss-migration",
+    tags: [
+      "searchable snapshot",
+      "mount",
+      "data stream",
+      "backing index",
+      "migration",
+      "frozen",
+      "cold",
+      "ilm",
+      "runbook",
+    ],
+    icon: "CloudSync",
+  },
+  {
     id: "template-priority",
     name: "Template Priority Resolver",
     description:
